@@ -1,0 +1,15 @@
+{
+  "name": "digital-human-course",
+  "displayName": "数字人多语种互动视频课工作流 (Digital Human Course Skills)",
+  "version": "1.0.0",
+  "author": "若木书舟 (ruomushuzhou)",
+  "homepage": "https://morningwishing.github.io/digital-human-course-skills/",
+  "repository": "https://github.com/morningwishing/digital-human-course-skills",
+  "description": "若木书舟 (ruomushuzhou) 开源出品：把一页文字讲义做成中/英/日/韩四语 AI 数字人动画互动视频课的通用 Agent 工作流与技能库，内置讲稿唯一源头、9 秒试镜、花钱演练闸门、统一时间轴、离线自动弹题播放器与 12 项交付质检。",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "把我的这份业务讲义按数字人互动课标准工作流改写成五段式唯一讲稿与 4 道随堂题",
+    "先运行免 API Key 的离线冒烟测试，验证花钱闸门、讲稿编译与离线播放器导出",
+    "以已定稿的中文课为基准，按对齐句首不硬提速原则裂变英文 / 日语 / 韩语版本"
+  ]
+}

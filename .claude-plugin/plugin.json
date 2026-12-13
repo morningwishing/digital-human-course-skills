@@ -1,0 +1,21 @@
+{
+  "name": "digital-human-course",
+  "version": "1.0.0",
+  "author": {
+    "name": "若木书舟 (ruomushuzhou)"
+  },
+  "description": "Agent-neutral workflow & multi-agent skill library for turning a 1-page handout into a 4-language (ZH/EN/JA/KO) AI digital human animated & interactive quiz video course.",
+  "license": "MIT",
+  "keywords": [
+    "digital-human",
+    "ai-video-course",
+    "multilingual-education",
+    "interactive-player",
+    "hyperframes",
+    "agent-skills",
+    "workflow"
+  ],
+  "skills": [
+    "./skills/digital-human-course"
+  ]
+}

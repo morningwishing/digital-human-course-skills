@@ -1,0 +1,51 @@
+{
+ "_说明": "每个能力槽位的当前实现与备选。换供应商 = 在对应槽位写一个同接口的适配脚本（输入输出见 docs/04_平台集成约定.md 第 4 节），工作流其余步骤不动。价格查询日期 2026-10-25，以各家控制台为准。",
+ "slots": {
+  "llm": {
+   "用途": "起草定位、大纲、讲稿源文件、题库、译文、读法表、配图提示词；解析 PDF 扫描件",
+   "current": "不绑定。第 6 课由 Claude Code 起草，工作流已改为 prompts/ 下的通用提示词，任何 Agent 都能执行",
+   "alternatives": ["DeepSeek（V3 / R1 系列，国内直连，价格低）", "Codex / OpenAI 系列", "通义千问、豆包、Kimi", "workbuddy 等平台内置模型"],
+   "lock_in": "无",
+   "notes": "产物是纯文本 / JSON / Python 数据文件，用 wf.py check 校验结构，不依赖哪家模型"
+  },
+  "tts": {
+   "用途": "讲师旁白、对话角色、多语种配音",
+   "current": "火山引擎 · 豆包语音合成 2.0（tools/volc_tts.py）；中文讲师用蝉镜形象原配声音",
+   "alternatives": ["CosyVoice 2 / 3（阿里开源，可本地跑，支持中英日韩）", "IndexTTS 2（B 站开源）", "MiniMax 语音", "Edge TTS（免费但非正式商用授权，只适合试听样）"],
+   "lock_in": "低",
+   "price": "按量 3 元 / 万字符；10 万字资源包 28 元。一门 4 分钟课约 1 千字，一个语种约 0.3 元"
+  },
+  "image": {
+   "用途": "每课约 3 张分镜配图 + 角色定妆",
+   "current": "火山方舟 · Seedream（tools/seedream.py）",
+   "alternatives": ["通义万相", "FLUX / SDXL 本地出图（需 GPU）", "可图 Kolors（开源）", "改用纯动画 / 图形，不出图"],
+   "lock_in": "低",
+   "price": "0.12–0.30 元 / 张（按型号与分辨率），一课 1 元左右"
+  },
+  "avatar": {
+   "用途": "讲师口型视频（音频驱动、绿幕底）",
+   "current": "蝉镜开放平台（tools/chanjing_api.py、tools/chanjing.py）",
+   "alternatives": ["HeyGen API（海外，贵，英语口型好）", "硅基智能、腾讯智影、讯飞智作等国内平台", "开源 MuseTalk（MIT，速度快）/ LatentSync（画质好、慢），需本机 GPU；先用一段固定讲师视频做底", "不用数字人：纯动画 + 画外音，或真人录一次素材"],
+   "lock_in": "高：形象编号、原配声音、取景裁切参数都绑定蝉镜形象；换平台 = 全部口型重做 + 取景重新标定",
+   "price": "实测高质版约 2 蝉豆 / 秒（120 蝉豆 / 分钟）；开放平台未公开每蝉豆单价，以账户充值价为准"
+  },
+  "asr": {
+   "用途": "质检听写对稿、多语种复核",
+   "current": "faster-whisper large-v3（本机，免费）；中文可选火山语音识别",
+   "alternatives": ["SenseVoice（魔搭国内源，中文好、快）", "FunASR / Paraformer"],
+   "lock_in": "无"
+  },
+  "render": {
+   "用途": "HTML 动画合成 → MP4",
+   "current": "HyperFrames CLI（npm 包，本机 Node + Chrome 渲染，免费）",
+   "alternatives": ["Remotion（React，商用超过一定规模需买授权）", "ffmpeg 直接拼接（只适合幻灯片式课）", "HyperFrames 云渲染 / Lambda（按量付费，本机不够用时）"],
+   "lock_in": "中：动画工程是 HyperFrames 格式的 HTML；CLI 本身与 Agent 无关"
+  },
+  "music_sfx": {
+   "用途": "配乐与转场音效",
+   "current": "配乐由 animated/anim_audio.py 用 numpy 原创合成（免费、无版权问题）；音效随包放在 assets/sfx（Pixabay 授权，可商用）",
+   "alternatives": ["Pixabay / FreePD 等免版税曲库", "Suno 等 AI 作曲（注意商用条款）"],
+   "lock_in": "无"
+  }
+ }
+}

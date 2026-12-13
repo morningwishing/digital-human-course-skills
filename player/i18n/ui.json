@@ -1,0 +1,674 @@
+{
+ "skip_content": {
+  "zh": "跳到正文",
+  "en": "Skip to content",
+  "ja": "本文へスキップ",
+  "ko": "본문으로 건너뛰기"
+ },
+ "language": {
+  "zh": "界面语言",
+  "en": "Interface language",
+  "ja": "表示言語",
+  "ko": "표시 언어"
+ },
+ "lessons": {
+  "zh": "课时",
+  "en": "Lessons",
+  "ja": "レッスン",
+  "ko": "레슨"
+ },
+ "lesson_n": {
+  "zh": "第 {n} 课",
+  "en": "Lesson {n}",
+  "ja": "第 {n} 課",
+  "ko": "{n}강"
+ },
+ "start_learning": {
+  "zh": "开始学习：{t}",
+  "en": "Start: {t}",
+  "ja": "学習を始める：{t}",
+  "ko": "학습 시작: {t}"
+ },
+ "continue_learning": {
+  "zh": "继续学习：{t}",
+  "en": "Continue: {t}",
+  "ja": "続きから：{t}",
+  "ko": "이어서 학습: {t}"
+ },
+ "review_course": {
+  "zh": "再学一遍：{t}",
+  "en": "Review: {t}",
+  "ja": "もう一度：{t}",
+  "ko": "다시 학습: {t}"
+ },
+ "meta_lessons": {
+  "zh": "{n} 节课",
+  "en": "{n} lessons",
+  "ja": "{n} レッスン",
+  "ko": "{n}개 레슨"
+ },
+ "meta_questions": {
+  "zh": "{n} 道互动题",
+  "en": "{n} quiz questions",
+  "ja": "{n} 問のクイズ",
+  "ko": "퀴즈 {n}문항"
+ },
+ "meta_minutes": {
+  "zh": "约 {n} 分钟",
+  "en": "About {n} min",
+  "ja": "約 {n} 分",
+  "ko": "약 {n}분"
+ },
+ "pill_done": {
+  "zh": "已完成 · 答对 {c}/{m}",
+  "en": "Done · {c}/{m} correct",
+  "ja": "完了・{c}/{m} 正解",
+  "ko": "완료 · {c}/{m} 정답"
+ },
+ "pill_go": {
+  "zh": "学到 {t}",
+  "en": "Stopped at {t}",
+  "ja": "{t} まで視聴",
+  "ko": "{t}까지 시청"
+ },
+ "pill_new": {
+  "zh": "未开始",
+  "en": "Not started",
+  "ja": "未開始",
+  "ko": "시작 전"
+ },
+ "pill_soon": {
+  "zh": "制作中",
+  "en": "Coming soon",
+  "ja": "制作中",
+  "ko": "제작 중"
+ },
+ "back_course": {
+  "zh": "返回目录",
+  "en": "All lessons",
+  "ja": "目次へ戻る",
+  "ko": "목차로"
+ },
+ "chapters": {
+  "zh": "学习路径",
+  "en": "Learning path",
+  "ja": "学習ルート",
+  "ko": "학습 경로"
+ },
+ "keypoints": {
+  "zh": "要点",
+  "en": "Key points",
+  "ja": "要点",
+  "ko": "핵심"
+ },
+ "keypoints_h": {
+  "zh": "本课要点",
+  "en": "Key points of this lesson",
+  "ja": "このレッスンの要点",
+  "ko": "이번 레슨 핵심"
+ },
+ "subtitles": {
+  "zh": "字幕",
+  "en": "Subtitles",
+  "ja": "字幕",
+  "ko": "자막"
+ },
+ "sub_zh": {
+  "zh": "中文字幕",
+  "en": "Chinese subtitles",
+  "ja": "日本語字幕",
+  "ko": "한국어 자막"
+ },
+ "sub_en": {
+  "zh": "英文字幕",
+  "en": "English subtitles",
+  "ja": "英語字幕",
+  "ko": "영어 자막"
+ },
+ "play": {
+  "zh": "播放",
+  "en": "Play",
+  "ja": "再生",
+  "ko": "재생"
+ },
+ "pause": {
+  "zh": "暂停",
+  "en": "Pause",
+  "ja": "一時停止",
+  "ko": "일시정지"
+ },
+ "volume": {
+  "zh": "音量",
+  "en": "Volume",
+  "ja": "音量",
+  "ko": "음량"
+ },
+ "speed": {
+  "zh": "倍速",
+  "en": "Speed",
+  "ja": "速度",
+  "ko": "배속"
+ },
+ "fullscreen": {
+  "zh": "全屏",
+  "en": "Full screen",
+  "ja": "全画面",
+  "ko": "전체 화면"
+ },
+ "exit_fullscreen": {
+  "zh": "退出全屏",
+  "en": "Exit full screen",
+  "ja": "全画面を終了",
+  "ko": "전체 화면 종료"
+ },
+ "seek": {
+  "zh": "播放进度",
+  "en": "Seek",
+  "ja": "再生位置",
+  "ko": "재생 위치"
+ },
+ "checkpoint": {
+  "zh": "互动题",
+  "en": "Quiz",
+  "ja": "クイズ",
+  "ko": "퀴즈"
+ },
+ "questions_n": {
+  "zh": "{n} 题",
+  "en": "{n} Q",
+  "ja": "{n} 問",
+  "ko": "{n}문항"
+ },
+ "quiz_head": {
+  "zh": "互动题 {i} / {n}",
+  "en": "Question {i} of {n}",
+  "ja": "クイズ {i} / {n}",
+  "ko": "퀴즈 {i} / {n}"
+ },
+ "quiz_hint": {
+  "zh": "答完自动继续播放",
+  "en": "The video resumes after you answer",
+  "ja": "回答すると自動で再生が続きます",
+  "ko": "답하면 자동으로 이어서 재생됩니다"
+ },
+ "skip": {
+  "zh": "跳过",
+  "en": "Skip",
+  "ja": "スキップ",
+  "ko": "건너뛰기"
+ },
+ "skip_hint": {
+  "zh": "跳过不计分",
+  "en": "Skipped questions are not scored",
+  "ja": "スキップした問題は採点されません",
+  "ko": "건너뛴 문항은 채점되지 않습니다"
+ },
+ "correct": {
+  "zh": "答对了",
+  "en": "Correct",
+  "ja": "正解！",
+  "ko": "정답!"
+ },
+ "try_again": {
+  "zh": "再想想",
+  "en": "Not quite, try again",
+  "ja": "もう一度考えてみましょう",
+  "ko": "다시 생각해 보세요"
+ },
+ "tip_listen": {
+  "zh": "可以点“重听对话”再听一遍。",
+  "en": "Tap “Listen again” to hear the dialogue once more.",
+  "ja": "「会話をもう一度聞く」で聞き直せます。",
+  "ko": "‘대화 다시 듣기’로 한 번 더 들을 수 있어요."
+ },
+ "listen_again": {
+  "zh": "重听对话",
+  "en": "Listen again",
+  "ja": "会話をもう一度聞く",
+  "ko": "대화 다시 듣기"
+ },
+ "next_q": {
+  "zh": "下一题",
+  "en": "Next question",
+  "ja": "次の問題",
+  "ko": "다음 문항"
+ },
+ "continue_lesson": {
+  "zh": "继续播放",
+  "en": "Continue",
+  "ja": "再生を続ける",
+  "ko": "계속 재생"
+ },
+ "check": {
+  "zh": "提交",
+  "en": "Check",
+  "ja": "回答する",
+  "ko": "제출"
+ },
+ "all_matched": {
+  "zh": "全部连对",
+  "en": "All matched",
+  "ja": "すべて正解",
+  "ko": "모두 정답"
+ },
+ "pairs_wrong": {
+  "zh": "有连错的，再试一次",
+  "en": "Some pairs are wrong, try again",
+  "ja": "間違った組み合わせがあります。もう一度",
+  "ko": "틀린 연결이 있어요. 다시 해 보세요"
+ },
+ "match_left": {
+  "zh": "术语",
+  "en": "Terms",
+  "ja": "用語",
+  "ko": "용어"
+ },
+ "match_right": {
+  "zh": "含义",
+  "en": "Meanings",
+  "ja": "意味",
+  "ko": "의미"
+ },
+ "replaying": {
+  "zh": "正在重听对话",
+  "en": "Replaying the dialogue",
+  "ja": "会話を再生中",
+  "ko": "대화 다시 듣는 중"
+ },
+ "back_question": {
+  "zh": "回到题目",
+  "en": "Back to the question",
+  "ja": "問題に戻る",
+  "ko": "문제로 돌아가기"
+ },
+ "resumed_at": {
+  "zh": "已从 {t} 继续",
+  "en": "Resumed at {t}",
+  "ja": "{t} から再開しました",
+  "ko": "{t}부터 이어서 재생합니다"
+ },
+ "start_over": {
+  "zh": "从头看",
+  "en": "Start over",
+  "ja": "最初から",
+  "ko": "처음부터"
+ },
+ "unit_complete": {
+  "zh": "第 {n} 课完成",
+  "en": "Lesson {n} complete",
+  "ja": "第 {n} 課 完了",
+  "ko": "{n}강 완료"
+ },
+ "result_all": {
+  "zh": "{m} 道题全部答对。",
+  "en": "All {m} questions right on the first try.",
+  "ja": "{m} 問すべて一回で正解。",
+  "ko": "{m}문항 모두 한 번에 정답."
+ },
+ "result_some": {
+  "zh": "首次答对 {c} / {m} 题。",
+  "en": "{c} of {m} right on the first try.",
+  "ja": "一回目の正解 {c} / {m} 問。",
+  "ko": "첫 시도 정답 {c} / {m}문항."
+ },
+ "watch_again": {
+  "zh": "重看本课",
+  "en": "Watch again",
+  "ja": "もう一度見る",
+  "ko": "다시 보기"
+ },
+ "next_unit": {
+  "zh": "下一课",
+  "en": "Next lesson",
+  "ja": "次のレッスン",
+  "ko": "다음 레슨"
+ },
+ "video_error": {
+  "zh": "视频加载失败",
+  "en": "The video failed to load",
+  "ja": "動画を読み込めませんでした",
+  "ko": "동영상을 불러오지 못했습니다"
+ },
+ "video_error_hint": {
+  "zh": "请确认 media 文件夹和 index.html 在同一个目录里。",
+  "en": "Make sure the media folder sits next to index.html.",
+  "ja": "media フォルダが index.html と同じ場所にあるか確認してください。",
+  "ko": "media 폴더가 index.html과 같은 위치에 있는지 확인하세요."
+ },
+ "retry": {
+  "zh": "重试",
+  "en": "Retry",
+  "ja": "再試行",
+  "ko": "다시 시도"
+ },
+ "catalog_h": {
+  "zh": "课程目录",
+  "en": "Course outline",
+  "ja": "コース目次",
+  "ko": "강의 목차"
+ },
+ "course_progress": {
+  "zh": "已学 {d} / {n} 课 · 已上线 {a} 课",
+  "en": "{d} of {n} done · {a} available",
+  "ja": "学習済み {d} / {n} 課・公開中 {a} 課",
+  "ko": "학습 {d} / {n}강 · 공개 {a}강"
+ },
+ "online_n": {
+  "zh": "已上线 {a} / {n}",
+  "en": "{a} of {n} available",
+  "ja": "公開中 {a} / {n}",
+  "ko": "공개 {a} / {n}"
+ },
+ "stage_n": {
+  "zh": "阶段 {n}",
+  "en": "Stage {n}",
+  "ja": "ステージ {n}",
+  "ko": "단계 {n}"
+ },
+ "in_production": {
+  "zh": "制作中",
+  "en": "In production",
+  "ja": "制作中",
+  "ko": "제작 중"
+ },
+ "scene": {
+  "zh": "场景",
+  "en": "Scenario",
+  "ja": "場面",
+  "ko": "상황"
+ },
+ "gain": {
+  "zh": "学完你能",
+  "en": "You'll be able to",
+  "ja": "できるようになること",
+  "ko": "배우고 나면"
+ },
+ "pv_start": {
+  "zh": "开始学习",
+  "en": "Start lesson",
+  "ja": "学習を始める",
+  "ko": "학습 시작"
+ },
+ "pv_continue": {
+  "zh": "继续学习",
+  "en": "Continue",
+  "ja": "続きから見る",
+  "ko": "이어서 보기"
+ },
+ "pv_review": {
+  "zh": "再看一遍",
+  "en": "Watch again",
+  "ja": "もう一度見る",
+  "ko": "다시 보기"
+ },
+ "watched_at": {
+  "zh": "已看 {t} / {d}",
+  "en": "Watched {t} of {d}",
+  "ja": "{t} / {d} まで視聴",
+  "ko": "{t} / {d} 시청"
+ },
+ "lesson_meta": {
+  "zh": "{d} · {q} 道随堂练习",
+  "en": "{d} · {q} quiz questions",
+  "ja": "{d}・クイズ {q} 問",
+  "ko": "{d} · 퀴즈 {q}문항"
+ },
+ "about_3min": {
+  "zh": "约 3 分钟",
+  "en": "About 3 min",
+  "ja": "約 3 分",
+  "ko": "약 3분"
+ },
+ "soon_hint": {
+  "zh": "先看看这一课会讲的场景",
+  "en": "A preview of what this lesson covers",
+  "ja": "このレッスンで扱う場面を先にご覧ください",
+  "ko": "이번 레슨에서 다룰 상황을 먼저 보세요"
+ },
+ "scene_quote": {
+  "zh": "本课场景",
+  "en": "The scenario",
+  "ja": "このレッスンの場面",
+  "ko": "이번 레슨 상황"
+ },
+ "coach_name": {
+  "zh": "思妍",
+  "en": "Si Yan",
+  "ja": "思妍",
+  "ko": "스옌"
+ },
+ "coach_role": {
+  "zh": "主讲 · 外贸业务讲师",
+  "en": "Instructor · Export sales",
+  "ja": "講師・貿易営業",
+  "ko": "강사 · 무역 영업"
+ },
+ "ai_tag": {
+  "zh": "AI 数字人",
+  "en": "AI avatar",
+  "ja": "AI アバター",
+  "ko": "AI 아바타"
+ },
+ "ai_notice": {
+  "zh": "讲师为 AI 数字人，课程画面与配音由{b}制作 · 学习进度只保存在本机浏览器",
+  "en": "The instructor is an AI avatar; visuals and voice by {b} · Progress is saved in this browser only",
+  "ja": "講師は AI アバターです。映像と音声は{b}が制作・学習記録はこのブラウザにのみ保存されます",
+  "ko": "강사는 AI 아바타입니다. 영상과 음성은 {b} 제작 · 학습 기록은 이 브라우저에만 저장됩니다"
+ },
+ "custom_course": {
+  "zh": "想给团队定制一门这样的课？了解课程定制",
+  "en": "Want a course like this for your team? Custom courses",
+  "ja": "チーム向けにこのようなコースを作りませんか？カスタムコース",
+  "ko": "팀 전용 강의가 필요하신가요? 맞춤 강의 문의"
+ },
+ "next_up": {
+  "zh": "学完这一课",
+  "en": "Up next",
+  "ja": "このレッスンのあと",
+  "ko": "다음으로"
+ },
+ "custom_qr_title": {
+  "zh": "加微信，聊聊课程定制",
+  "en": "Talk to us about a custom course",
+  "ja": "WeChat でカスタムコースのご相談",
+  "ko": "WeChat으로 맞춤 강의 상담"
+ },
+ "custom_qr_hint": {
+  "zh": "微信扫一扫，备注“课程定制”",
+  "en": "Scan with WeChat and mention “custom course”",
+  "ja": "WeChat でスキャンし「カスタムコース」とお書きください",
+  "ko": "WeChat으로 스캔하고 ‘맞춤 강의’라고 남겨 주세요"
+ },
+ "close": {
+  "zh": "关闭",
+  "en": "Close",
+  "ja": "閉じる",
+  "ko": "닫기"
+ },
+ "extras_h": {
+  "zh": "本课加餐",
+  "en": "Extras",
+  "ja": "おまけ",
+  "ko": "보너스"
+ },
+ "extra_watch": {
+  "zh": "观看",
+  "en": "Watch",
+  "ja": "見る",
+  "ko": "보기"
+ },
+ "mute": {
+  "zh": "静音",
+  "en": "Mute",
+  "ja": "ミュート",
+  "ko": "음소거"
+ },
+ "unmute": {
+  "zh": "取消静音",
+  "en": "Unmute",
+  "ja": "ミュート解除",
+  "ko": "음소거 해제"
+ },
+ "volume_n": {
+  "zh": "音量 {n}%",
+  "en": "Volume {n}%",
+  "ja": "音量 {n}%",
+  "ko": "음량 {n}%"
+ },
+ "speed_h": {
+  "zh": "播放速度",
+  "en": "Playback speed",
+  "ja": "再生速度",
+  "ko": "재생 속도"
+ },
+ "speed_normal": {
+  "zh": "正常",
+  "en": "Normal",
+  "ja": "標準",
+  "ko": "보통"
+ },
+ "cap_h": {
+  "zh": "字幕",
+  "en": "Subtitles",
+  "ja": "字幕",
+  "ko": "자막"
+ },
+ "cap_both": {
+  "zh": "中英双语",
+  "en": "Chinese + English",
+  "ja": "中国語＋日本語",
+  "ko": "중국어 + 한국어"
+ },
+ "cap_zh": {
+  "zh": "仅中文",
+  "en": "Chinese only",
+  "ja": "中国語のみ",
+  "ko": "중국어만"
+ },
+ "cap_en": {
+  "zh": "仅英文",
+  "en": "English only",
+  "ja": "日本語のみ",
+  "ko": "한국어만"
+ },
+ "cap_off": {
+  "zh": "关闭字幕",
+  "en": "Off",
+  "ja": "字幕オフ",
+  "ko": "자막 끄기"
+ },
+ "bp_start": {
+  "zh": "开始学习 · {d}",
+  "en": "Start · {d}",
+  "ja": "学習を始める・{d}",
+  "ko": "학습 시작 · {d}"
+ },
+ "bp_resume": {
+  "zh": "从 {t} 继续",
+  "en": "Resume at {t}",
+  "ja": "{t} から再開",
+  "ko": "{t}부터 이어보기"
+ },
+ "outline_btn": {
+  "zh": "查看课程目录",
+  "en": "Browse lessons",
+  "ja": "コース目次を見る",
+  "ko": "강의 목차 보기"
+ },
+ "fact_lessons": {
+  "zh": "{n} 课 · {s} 个阶段",
+  "en": "{n} lessons · {s} stages",
+  "ja": "全 {n} 課・{s} ステージ",
+  "ko": "총 {n}강 · {s}단계"
+ },
+ "fact_len": {
+  "zh": "每课约 3 分钟",
+  "en": "~3 min each",
+  "ja": "1 課約 3 分",
+  "ko": "강의당 약 3분"
+ },
+ "fact_quiz": {
+  "zh": "{n} 道随堂练习",
+  "en": "{n} in-video quizzes",
+  "ja": "クイズ {n} 問",
+  "ko": "퀴즈 {n}문항"
+ },
+ "fact_sub": {
+  "zh": "双语字幕",
+  "en": "Bilingual subtitles",
+  "ja": "中日 2 言語字幕",
+  "ko": "중·한 이중 자막"
+ },
+ "path_h": {
+  "zh": "本课进度",
+  "en": "Progress",
+  "ja": "進み具合",
+  "ko": "진도"
+ },
+ "path_sum": {
+  "zh": "环节 {a}/{b} · 练习 {c}/{d}",
+  "en": "Part {a}/{b} · Quiz {c}/{d}",
+  "ja": "パート {a}/{b}・クイズ {c}/{d}",
+  "ko": "파트 {a}/{b} · 퀴즈 {c}/{d}"
+ },
+ "cp_done": {
+  "zh": "已完成",
+  "en": "Done",
+  "ja": "完了",
+  "ko": "완료"
+ },
+ "path_goal": {
+  "zh": "完成本课",
+  "en": "Finish the lesson",
+  "ja": "レッスン完了",
+  "ko": "레슨 완료"
+ },
+ "path_goal_sub": {
+  "zh": "答完 {n} 道随堂练习，查看本课得分",
+  "en": "Answer {n} questions to see your score",
+  "ja": "クイズ {n} 問に答えて得点を確認",
+  "ko": "퀴즈 {n}문항을 풀고 점수 확인"
+ },
+ "feat_badge": {
+  "zh": "免费样例课",
+  "en": "Free sample lesson",
+  "ja": "無料サンプル",
+  "ko": "무료 샘플 강의"
+ },
+ "feat_tag": {
+  "zh": "样例",
+  "en": "Sample",
+  "ja": "サンプル",
+  "ko": "샘플"
+ },
+ "feat_switch": {
+  "zh": "也可以换语言观看",
+  "en": "Also available in",
+  "ja": "ほかの言語でも視聴できます",
+  "ko": "다른 언어로도 시청"
+ },
+ "feat_p1": {
+  "zh": "AI 数字人讲师",
+  "en": "AI avatar instructor",
+  "ja": "AI アバター講師",
+  "ko": "AI 아바타 강사"
+ },
+ "feat_p2": {
+  "zh": "动画一镜到底",
+  "en": "One-take animation",
+  "ja": "ワンカット解説",
+  "ko": "원테이크 애니메이션"
+ },
+ "feat_p3": {
+  "zh": "随堂互动练习",
+  "en": "In-video quizzes",
+  "ja": "動画内クイズ",
+  "ko": "영상 속 퀴즈"
+ },
+ "feat_p4": {
+  "zh": "三语配音 · 双语字幕",
+  "en": "3 languages · bilingual subs",
+  "ja": "3 言語音声・2 言語字幕",
+  "ko": "3개 언어 · 이중 자막"
+ }
+}

@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+  <title>Digital Human Course Skills · 数字人多语种互动视频课体验厅 | 若木书舟 ruomushuzhou</title>
+  <style>
+    :root {
+      --bg: #0b1713;
+      --panel: #11231d;
+      --panel-2: #162e26;
+      --border: rgba(226, 184, 98, 0.24);
+      --gold: #e2b862;
+      --gold-soft: rgba(226, 184, 98, 0.14);
+      --emerald: #3dd48f;
+      --text: #f5f1e8;
+      --muted: #a6b7af;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 50% -10%, rgba(226, 184, 98, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 12% 88%, rgba(61, 212, 143, 0.10) 0%, transparent 40%),
+        var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      line-height: 1.65;
+    }
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 22px 20px 72px; }
+    .topbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; padding-bottom: 18px; border-bottom: 1px solid var(--border);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .brand img.app-logo { width: 42px; height: 42px; border-radius: 10px; box-shadow: 0 4px 14px rgba(0,0,0,0.4); }
+    .brand-title { font-size: 18px; font-weight: 700; letter-spacing: 0.03em; }
+    .brand-sub { font-size: 12.5px; color: var(--muted); }
+    .studio-pill {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 4px 12px 4px 6px; border-radius: 999px;
+      background: rgba(255,255,255,0.05); border: 1px solid var(--border);
+      font-size: 12px; color: var(--text);
+    }
+    .studio-pill img { width: 22px; height: 22px; border-radius: 50%; object-fit: cover; }
+    .studio-pill span { color: var(--gold); font-weight: 600; }
+    .nav-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(255,255,255,0.07); color: var(--text); border: 1px solid var(--border);
+      border-radius: 999px; padding: 7px 14px; font-size: 13px; font-weight: 600; cursor: pointer;
+      transition: all .18s ease;
+    }
+    .btn:hover { background: var(--gold-soft); text-decoration: none; }
+    .btn.primary { background: var(--gold); color: #10201a; border-color: var(--gold); }
+    .btn.primary:hover { opacity: 0.9; }
+    .btn.green { background: rgba(61, 212, 143, 0.16); border-color: rgba(61, 212, 143, 0.55); color: #9df3c9; }
+
+    .hero { text-align: center; padding: 28px 0 22px; }
+    .hero-kicker {
+      display: inline-block; padding: 5px 14px; border-radius: 999px;
+      background: var(--gold-soft); border: 1px solid var(--border);
+      color: var(--gold); font-size: 12.5px; font-weight: 700; margin-bottom: 12px;
+    }
+    .hero h1 { margin: 0 0 10px; font-size: clamp(24px, 3.4vw, 38px); line-height: 1.28; }
+    .hero p { margin: 0 auto; max-width: 780px; color: var(--muted); font-size: 15px; }
+
+    .stage-card {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 18px;
+      padding: 18px; box-shadow: 0 24px 64px rgba(0,0,0,0.5); margin-top: 8px;
+    }
+    .tab-bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px; margin-bottom: 14px;
+    }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tab {
+      background: rgba(255,255,255,0.05); color: var(--muted); border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 999px; padding: 7px 14px; font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    .tab.active { background: var(--gold); color: #10201a; border-color: var(--gold); }
+    .player-shell {
+      position: relative; width: 100%; aspect-ratio: 16 / 9; background: #060d0a;
+      border-radius: 12px; overflow: hidden; border: 1px solid rgba(255,255,255,0.1);
+    }
+    .player-shell video { width: 100%; height: 100%; display: block; object-fit: contain; background: #000; }
+
+    /* Interactive Quiz Overlay Demo */
+    .quiz-overlay {
+      position: absolute; inset: 0; background: rgba(8, 18, 15, 0.88);
+      backdrop-filter: blur(8px);
+      display: none; align-items: center; justify-content: center; padding: 20px; z-index: 10;
+    }
+    .quiz-overlay.open { display: flex; }
+    .quiz-modal {
+      width: 100%; max-width: 620px; background: #f6f2e9; color: #15241e;
+      border-radius: 16px; padding: 22px 24px; border: 2px solid var(--gold);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.55);
+    }
+    .quiz-badge {
+      display: inline-block; background: #14362b; color: #f6e7c1;
+      padding: 3px 11px; border-radius: 999px; font-size: 12px; font-weight: 700; margin-bottom: 10px;
+    }
+    .quiz-q { font-size: 17px; font-weight: 700; margin: 0 0 6px; line-height: 1.45; }
+    .quiz-q-en { font-size: 13.5px; color: #51635b; margin: 0 0 14px; }
+    .quiz-opts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
+    .q-btn {
+      padding: 11px 10px; border-radius: 10px; border: 2px solid #cbd3ce; background: #fff;
+      color: #15241e; font-size: 15px; font-weight: 700; cursor: pointer; transition: all .15s;
+    }
+    .q-btn:hover { border-color: #14362b; }
+    .q-btn.correct { background: #dff5ea; border-color: #239662; color: #13603d; }
+    .q-btn.wrong { background: #fceae7; border-color: #c83e2b; color: #9c2516; }
+    .quiz-feedback {
+      display: none; background: #edf7f2; border-left: 4px solid #239662; border-radius: 8px;
+      padding: 10px 14px; font-size: 13.5px; color: #1f3c30; margin-bottom: 14px;
+    }
+    .quiz-feedback.show { display: block; }
+    .quiz-foot { display: flex; justify-content: flex-end; gap: 10px; }
+
+    .stage-meta {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px; margin-top: 12px; font-size: 13px; color: var(--muted);
+    }
+
+    .install-box {
+      margin-top: 28px; background: var(--panel); border: 1px solid var(--border);
+      border-radius: 16px; padding: 20px 22px;
+    }
+    .install-box h2 { margin: 0 0 8px; font-size: 19px; }
+    .install-box p { margin: 0 0 14px; font-size: 14px; color: var(--muted); }
+    .cmd-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 12px; }
+    .cmd-card {
+      background: #0a1410; border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 12px 14px;
+    }
+    .cmd-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; font-size: 12px; color: var(--gold); font-weight: 700; }
+    .cmd-code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; color: #e8efe9; word-break: break-all; }
+
+    .section-title { margin: 40px 0 14px; font-size: 22px; font-weight: 800; }
+    .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+    .g-card {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 14px; overflow: hidden;
+    }
+    .g-card img { width: 100%; display: block; }
+    .g-cap { padding: 12px 14px; font-size: 13.5px; color: var(--muted); }
+    .g-cap strong { color: var(--text); display: block; margin-bottom: 3px; font-size: 14.5px; }
+
+    footer {
+      margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--border);
+      font-size: 12.5px; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px;
+    }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <div class="brand">
+      <img class="app-logo" src="assets/logo.svg" alt="Digital Human Course Skills Logo" />
+      <div>
+        <div class="brand-title">Digital Human Course Skills</div>
+        <div class="brand-sub">一页讲义 → 四语数字人动画互动课 · 开源 Agent 工作流</div>
+      </div>
+      <div class="studio-pill">
+        <img src="assets/ruomushuzhou-logo.png" alt="若木书舟" />
+        出品：<span>若木书舟 ruomushuzhou</span>
+      </div>
+    </div>
+    <div class="nav-actions">
+      <a class="btn primary" href="https://github.com/morningwishing/digital-human-course-skills" target="_blank" rel="noopener">GitHub 开源仓库</a>
+      <a class="btn" href="https://github.com/morningwishing/digital-human-course-skills/releases/tag/v1.0.0" target="_blank" rel="noopener">下载完整 1080p 与离线播放器</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-kicker">MIT 开源 · 兼容 Antigravity / Claude Code / Codex / Cursor</div>
+    <h1>0 实拍 · 0 剪辑：把一页外贸讲义做成四语数字人互动课</h1>
+    <p>同一位 AI 数字人讲师（思妍），在完全一致的航线动画时间轴上用中 / 英 / 日 / 韩四语授课，内置自动暂停弹题、盲听字幕控制、钱包安全阀与 12 项交付质检。</p>
+  </section>
+
+  <section class="stage-card">
+    <div class="tab-bar">
+      <div class="tabs" id="videoTabs">
+        <button class="tab active" data-src="videos/relay_4langs_35s.mp4" data-poster="assets/00_cover_5x2_banner.jpg" data-note="35 秒四语无缝接力（1080p 有声）：同一位 AI 讲师用中、英、日、韩讲同一句外贸核心结论">🔥 35秒四语无缝接力</button>
+        <button class="tab" data-src="videos/prev-zh.mp4" data-poster="assets/06_multilingual_4langs_alignment.jpg" data-note="第 6 课《报价与贸易术语》中文版 90 秒在线预览（完整 1080p 3m05s 成片见 Release v1.0.0）">中文版预览</button>
+        <button class="tab" data-src="videos/prev-en.mp4" data-poster="assets/06_multilingual_4langs_alignment.jpg" data-note="Lesson 6 Quotes &amp; Trade Terms — English 90s Preview">English</button>
+        <button class="tab" data-src="videos/prev-ja.mp4" data-poster="assets/06_multilingual_4langs_alignment.jpg" data-note="第 6 課 見積もりと貿易条件 — 日本語 90 秒プレビュー">日本語</button>
+        <button class="tab" data-src="videos/prev-ko.mp4" data-poster="assets/06_multilingual_4langs_alignment.jpg" data-note="6강 견적과 무역 조건 — 한국어 90초 미리보기">한국어</button>
+      </div>
+      <button class="btn green" onclick="openQuizDemo()">✨ 体验随堂自动暂停弹题</button>
+    </div>
+
+    <div class="player-shell">
+      <video id="mainVideo" controls playsinline preload="metadata" poster="assets/00_cover_5x2_banner.jpg" src="videos/relay_4langs_35s.mp4"></video>
+
+      <div class="quiz-overlay" id="quizOverlay">
+        <div class="quiz-modal">
+          <span class="quiz-badge">随堂检查点 · 视频自动暂停弹题演示</span>
+          <p class="quiz-q">买方想自己订船，但希望卖方办出口报关并把货装上船，应该用哪个贸易术语？</p>
+          <p class="quiz-q-en">The buyer books the ship, but wants the seller to clear export and load the goods on board. Which term applies?</p>
+          <div class="quiz-opts">
+            <button class="q-btn" onclick="pickOption(this, false)">A. EXW</button>
+            <button class="q-btn" onclick="pickOption(this, true)">B. FOB</button>
+            <button class="q-btn" onclick="pickOption(this, false)">C. CIF</button>
+          </div>
+          <div class="quiz-feedback" id="quizFeedback"></div>
+          <div class="quiz-foot">
+            <button class="btn" style="background:#eef2ef;color:#15241e;border-color:#cbd3ce;" onclick="closeQuizDemo()">关闭并继续播放</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stage-meta">
+      <span id="videoNote">35 秒四语无缝接力（1080p 有声）：同一位 AI 讲师用中、英、日、韩讲同一句外贸核心结论</span>
+      <span>提示：讲师为 AI 数字人，配音与画面均由 AI 生成或合成</span>
+    </div>
+  </section>
+
+  <section class="install-box">
+    <h2>快速接入你的 AI Agent 工具</h2>
+    <p>不绑定单一平台：支持 Antigravity、Claude Code、Codex、Cursor 及独立 Python 命令行运行器 <code>wf.py</code>，自带免 API Key 离线冒烟测试。</p>
+    <div class="cmd-grid">
+      <div class="cmd-card">
+        <div class="cmd-head"><span>1. 通用 Agent Skills 安装</span><button class="btn" style="padding:3px 10px;font-size:11.5px;" onclick="copyCmd('npx skills add morningwishing/digital-human-course-skills', this)">复制</button></div>
+        <div class="cmd-code">npx skills add morningwishing/digital-human-course-skills</div>
+      </div>
+      <div class="cmd-card">
+        <div class="cmd-head"><span>2. 克隆到本地工作区</span><button class="btn" style="padding:3px 10px;font-size:11.5px;" onclick="copyCmd('git clone https://github.com/morningwishing/digital-human-course-skills.git', this)">复制</button></div>
+        <div class="cmd-code">git clone https://github.com/morningwishing/digital-human-course-skills.git</div>
+      </div>
+      <div class="cmd-card">
+        <div class="cmd-head"><span>3. 免密钥离线冒烟自检</span><button class="btn" style="padding:3px 10px;font-size:11.5px;" onclick="copyCmd('python scripts/smoke_test_pipeline.py', this)">复制</button></div>
+        <div class="cmd-code">python scripts/smoke_test_pipeline.py</div>
+      </div>
+    </div>
+  </section>
+
+  <h2 class="section-title">7 步人话做课地图与核心机制一览</h2>
+  <section class="gallery">
+    <div class="g-card">
+      <img src="assets/01_agent_prep_and_7step_roadmap.jpg" alt="开工准备与7步路线图" loading="lazy" />
+      <div class="g-cap"><strong>开工 4 样准备 + 7 步人话路线图</strong>所有按量步骤均由 <code>wf.py</code> 强制拦截演练报价，人工确认后才执行。</div>
+    </div>
+    <div class="g-card">
+      <img src="assets/02_handout_to_5part_script.jpg" alt="一页讲义变五段式唯一底稿" loading="lazy" />
+      <div class="g-cap"><strong>唯一总底稿机制</strong>改内容只改讲稿源头，配音、数字人、配图、题库与双语字幕全部由脚本派生。</div>
+    </div>
+    <div class="g-card">
+      <img src="assets/03_avatar_9s_audition_compare.jpg" alt="9秒试镜对比" loading="lazy" />
+      <div class="g-cap"><strong>先试 9 秒再拍板</strong>5 位候选数字人并排试镜，选定形象后四语锁死同一讲师，避免整课返工。</div>
+    </div>
+    <div class="g-card">
+      <img src="assets/05_interactive_player_and_3gate_qa.jpg" alt="离线互动播放器与三道质检" loading="lazy" />
+      <div class="g-cap"><strong>离线弹题播放器 + 12 项质检</strong>双击即开、零外网依赖；听写对稿、查跳帧冻结后仍须人工完整看听终审。</div>
+    </div>
+    <div class="g-card">
+      <img src="assets/06_multilingual_4langs_alignment.jpg" alt="四语对齐与双语字幕" loading="lazy" />
+      <div class="g-cap"><strong>一套时间轴裂变四语</strong>外语对齐中文句首、译文超长就精简绝不硬提速，对外前请母语者校对。</div>
+    </div>
+    <div class="g-card">
+      <img src="assets/07_save_as_reusable_skill.jpg" alt="固化为可复用工作手册" loading="lazy" />
+      <div class="g-cap"><strong>沉淀为标准 Skill 复用</strong>换一页新讲义、不换流水线，适用于外贸培训、产品出海讲解与新人入职课。</div>
+    </div>
+  </section>
+
+  <footer>
+    <span>声明：页面视频与图片中的讲师均为 AI 数字人，配音与画面均由 AI 生成或合成。案例节选自若木书舟《外贸新人入门》第 6 课，仅作工作流开源演示。</span>
+    <span>MIT License · © 2026 若木书舟 (ruomushuzhou)</span>
+  </footer>
+</div>
+
+<script>
+  const video = document.getElementById('mainVideo');
+  const note = document.getElementById('videoNote');
+  const overlay = document.getElementById('quizOverlay');
+  const feedback = document.getElementById('quizFeedback');
+
+  document.querySelectorAll('#videoTabs .tab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#videoTabs .tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      overlay.classList.remove('open');
+      video.pause();
+      video.poster = btn.dataset.poster;
+      video.src = btn.dataset.src;
+      note.textContent = btn.dataset.note;
+      video.load();
+    });
+  });
+
+  function openQuizDemo() {
+    video.pause();
+    feedback.classList.remove('show');
+    document.querySelectorAll('.q-btn').forEach(b => b.classList.remove('correct', 'wrong'));
+    overlay.classList.add('open');
+  }
+  function closeQuizDemo() {
+    overlay.classList.remove('open');
+    video.play().catch(() => {});
+  }
+  function pickOption(btn, isOk) {
+    document.querySelectorAll('.q-btn').forEach(b => b.classList.remove('correct', 'wrong'));
+    btn.classList.add(isOk ? 'correct' : 'wrong');
+    feedback.innerHTML = isOk
+      ? '<strong>回答正确！</strong> FOB（装运港船上交货）由卖方办妥出口报关并将货物装上买方指定的船，买方订船并付海运费。<br/><em>Correct! Under FOB, the seller clears export and loads the goods on board; the buyer books and pays freight.</em>'
+      : '<strong>再想一下：</strong> 题干中“买方自己订船，卖方负责出口报关并装船”，对应的是 <strong>B. FOB</strong>（EXW 仅在工厂交货；CIF 由卖方付海运费和保险）。';
+    feedback.classList.add('show');
+  }
+  function copyCmd(txt, btn) {
+    navigator.clipboard?.writeText(txt).then(() => {
+      const old = btn.textContent;
+      btn.textContent = '已复制';
+      setTimeout(() => { btn.textContent = old; }, 1800);
+    });
+  }
+</script>
+</body>
+</html>

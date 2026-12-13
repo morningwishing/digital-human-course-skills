@@ -1,0 +1,41 @@
+# Secrets & local env
+.env
+.env.local
+.env.*.local
+
+# Workflow runtime state
+.wf/
+work/*.log
+*.pending.json
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+dist/
+build/
+*.egg-info/
+
+# Node / HyperFrames cache
+node_modules/
+.hyperframes/
+.transcode-cache/
+
+# Downloaded open-source fonts (fetched via scripts/bootstrap_assets.py)
+assets/fonts/*.otf
+assets/fonts/*.ttf
+assets/fonts/*.woff2
+
+# Generated local media artifacts
+shared/
+units/
+review/
+animated/u*-anim/
+animated/高清母版/
+player/dist/
+
+# OS
+.DS_Store
+Thumbs.db

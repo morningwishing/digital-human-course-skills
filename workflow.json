@@ -1,0 +1,206 @@
+{
+ "id": "digital-human-course",
+ "name": "数字人互动视频课工作流",
+ "version": "1.0.0",
+ "updated": "2026-10-25",
+ "source": "外贸示范课第 6 课《报价与贸易术语》中 / 英 / 日 / 韩四语种定稿制作过程",
+ "agent_neutral": true,
+ "notes": [
+  "本文件是工作流的唯一机器可读定义：Agent、命令行运行器 wf.py、工作平台都读它，不各写一份。",
+  "占位符：{project}=课程项目根（绝对路径）；{unit}=课时编号（与 data/script_src.py 里 U(id=...) 一致）；{lang}=en|ja|ko；{py}=Python 3.10+ 解释器。",
+  "scope：course=整门课只做 / 只确认一次；未写=按课时（--unit）分别做。",
+  "executor：llm=任意大模型 Agent 按 prompts/ 起草；script=确定性脚本；human=负责人确认；worker=本机渲染节点上的重活。",
+  "runs_on：server=可在无 GPU 的服务器跑（文本、接口调用）；worker=需要本机 ffmpeg / Chrome / GPU / Whisper。",
+  "paid=true 的步骤：不带 command_go 只演练估价；command_go 必须先有对应 approval（见 docs/04_平台集成约定.md）。"
+ ],
+ "providers": "providers.json",
+ "stages": [
+  {"id": "S1", "name": "内容与大纲", "checkpoint": "定位单、大纲（附依据与来源）"},
+  {"id": "S2", "name": "讲稿与题库", "checkpoint": "逐句讲稿表 review/SCRIPT.md、题库"},
+  {"id": "S3", "name": "声音与形象", "checkpoint": "音色试听、数字人 9 秒小样、出图前配图清单"},
+  {"id": "S4", "name": "成片", "checkpoint": "第一课完整成片（自检样片不算确认）"},
+  {"id": "S5", "name": "交付", "checkpoint": "每个新语种先试听再成片；归档清单"}
+ ],
+ "steps": [
+  {
+   "id": "env", "scope": "course", "stage": "S1", "name": "环境与余额自检", "executor": "script", "runs_on": "worker", "paid": false,
+   "command": "{py} subs/check_env.py {project}",
+   "outputs": [], "accept": "全部 ✓；蝉豆余额足够本期预算"
+  },
+  {
+   "id": "source", "scope": "course", "stage": "S1", "name": "选内容来源", "executor": "llm", "runs_on": "server", "paid": false,
+   "prompt": "prompts/00_资料解析.md",
+   "inputs": ["sources/（上传的 Excel / Word / PDF / PPT，可为空）"],
+   "outputs": ["sources/parsed.json"],
+   "checkpoint": true, "accept": "负责人确认识别结果（章节、表格、无法识别的页）；无资料时跳过"
+  },
+  {
+   "id": "positioning", "scope": "course", "stage": "S1", "name": "立项定位", "executor": "llm", "runs_on": "server", "paid": false,
+   "prompt": "prompts/01_立项定位.md",
+   "inputs": ["负责人的想法", "sources/parsed.json（可选）"],
+   "outputs": ["data/positioning.md"],
+   "checkpoint": true, "accept": "课程名、受众、用途、每课时长、语种、预算由负责人书面确认"
+  },
+  {
+   "id": "outline", "scope": "course", "stage": "S1", "name": "大纲", "executor": "llm", "runs_on": "server", "paid": false,
+   "prompt": "prompts/02_大纲.md",
+   "inputs": ["data/positioning.md", "sources/parsed.json（可选）"],
+   "outputs": ["data/outline.json"],
+   "checkpoint": true, "accept": "课数与顺序确认；每课注明依据（资料出处 / 公开资料链接 / 凭经验拟定）"
+  },
+  {
+   "id": "brand", "scope": "course", "stage": "S1", "name": "品牌与版式", "executor": "human", "runs_on": "server", "paid": false,
+   "inputs": ["templates/brand.example.json"],
+   "outputs": ["data/brand.json"],
+   "checkpoint": true, "accept": "课程名、品牌名、配色、字体；样片阶段由负责人亲眼确认"
+  },
+  {
+   "id": "script", "scope": "course", "stage": "S2", "name": "讲稿源文件 + 题库", "executor": "llm", "runs_on": "server", "paid": false,
+   "prompt": "prompts/03_讲稿与题库.md",
+   "inputs": ["data/outline.json", "data/brand.json", "templates/script_src_第6课范例.py"],
+   "outputs": ["data/script_src.py"],
+   "accept": "Python 语法通过；每课结构为 开场 → 讲解 → 小测 → 情景对话 → 小测 → 小结"
+  },
+  {
+   "id": "build_data", "scope": "course", "stage": "S2", "name": "讲稿 → 结构化数据", "executor": "script", "runs_on": "server", "paid": false,
+   "command": "{py} tools/build_data.py",
+   "inputs": ["data/script_src.py"],
+   "outputs": ["units/{unit}/prod/cues.json", "shared/audio/tts_jobs.json", "shared/clips/avatar_jobs.json", "shared/storyboard/images.json", "data/questions.json", "review/SCRIPT.md"],
+   "checkpoint": true, "accept": "负责人通读 review/SCRIPT.md；术语、数字、例子核对无误。定稿后冻结，再改须重跑下游"
+  },
+  {
+   "id": "voice_audition", "scope": "course", "stage": "S3", "name": "音色试听", "executor": "script", "runs_on": "server", "paid": true, "provider": "tts",
+   "command": "{py} tools/volc_tts.py audition",
+   "outputs": ["review/试听/"],
+   "checkpoint": true, "accept": "负责人选定讲师与各角色音色；性别与数字人一致", "cost": "每个角色一句，几分钱"
+  },
+  {
+   "id": "avatar_sample", "scope": "course", "stage": "S3", "name": "数字人形象 9 秒小样", "executor": "script", "runs_on": "server", "paid": true, "provider": "avatar",
+   "command": "{py} tools/chanjing_api.py persons",
+   "guide": "按 docs/01_流程与确认点.md 第 3 节：选 3–5 个候选（站姿、可换背景、性别与配音一致），各合成同一句话，做成选择页",
+   "outputs": ["review/数字人形象/选择.html"],
+   "checkpoint": true, "accept": "负责人看过形象 × 声音组合后拍板；形象一旦定稿，同一课所有语种锁定", "cost": "约 20 蝉豆 / 候选"
+  },
+  {
+   "id": "image_list", "stage": "S3", "name": "配图清单（出图前）", "executor": "script", "runs_on": "server", "paid": false,
+   "command": "{py} tools/seedream.py --unit {unit}",
+   "inputs": ["shared/storyboard/images.json"],
+   "checkpoint": true, "accept": "负责人逐张确认提示词后才允许出图"
+  },
+  {
+   "id": "tts", "stage": "S4", "name": "配音", "executor": "script", "runs_on": "server", "paid": true, "provider": "tts",
+   "command": "{py} tools/volc_tts.py run --unit {unit}",
+   "command_go": "{py} tools/volc_tts.py run --unit {unit} --go",
+   "requires": ["build_data", "voice_audition"],
+   "outputs": ["shared/audio/"],
+   "accept": "试听通过；同文本有缓存不重复计费"
+  },
+  {
+   "id": "images", "stage": "S4", "name": "配图", "executor": "script", "runs_on": "server", "paid": true, "provider": "image",
+   "command": "{py} tools/seedream.py --unit {unit}",
+   "command_go": "{py} tools/seedream.py --unit {unit} --go",
+   "requires": ["image_list"],
+   "outputs": ["shared/storyboard/"],
+   "accept": "成图人工看；单张重出单独报价"
+  },
+  {
+   "id": "avatar", "stage": "S4", "name": "数字人口型", "executor": "script", "runs_on": "server", "paid": true, "provider": "avatar",
+   "command": "{py} tools/teacher_pip.py prep --unit {unit} && {py} tools/chanjing_api.py run --jobs pip --unit {unit} --green",
+   "command_go": "{py} tools/chanjing_api.py run --jobs pip --unit {unit} --green --go",
+   "env": {"NO_PROXY": "*", "HTTP_PROXY": "", "HTTPS_PROXY": "", "http_proxy": "", "https_proxy": ""},
+   "requires": ["tts", "avatar_sample"],
+   "outputs": ["shared/clips/raw/"],
+   "accept": "演练报出 段数 · 秒数 · 预计蝉豆 · 余额；已提交任务有 .pending.json，重跑续等不重复扣费",
+   "cost": "高质版约 2 蝉豆/秒；一个语种整课约 250 蝉豆"
+  },
+  {
+   "id": "avatar_ingest", "stage": "S4", "name": "抠像与取景", "executor": "script", "runs_on": "worker", "paid": false,
+   "command": "{py} tools/chanjing.py ingest --jobs pip --unit {unit} --pip",
+   "requires": ["avatar"],
+   "accept": "时长核对通过；跳帧 0、冻结 0；讲解小窗只露脸，开场结尾无框半身露手"
+  },
+  {
+   "id": "timeline", "stage": "S4", "name": "统一时间轴", "executor": "script", "runs_on": "server", "paid": false,
+   "command": "{py} tools/timeline.py {unit}",
+   "requires": ["tts"],
+   "outputs": ["units/{unit}/prod/timeline.json"],
+   "accept": "缺音频直接报错，不允许估算；合成、字幕、播放器共用这一份"
+  },
+  {
+   "id": "compose", "stage": "S4", "name": "动画合成 + 混音", "executor": "script", "runs_on": "worker", "paid": false,
+   "command": "{py} animated/anim_lesson.py {unit} --clips && {py} animated/anim_audio.py {unit}",
+   "requires": ["timeline", "images", "avatar_ingest"],
+   "outputs": ["animated/u{unit}-anim/index.html"],
+   "accept": "预览看版式；主成片不烧字幕；混音约 -16 LUFS。需要定制镜头的课另写生成脚本（第 6 课参考 animated/build_l6_html.py）"
+  },
+  {
+   "id": "render", "stage": "S4", "name": "渲染 + 压缩 + 封面", "executor": "worker", "runs_on": "worker", "paid": false,
+   "command": "cd animated/u{unit}-anim && npx hyperframes render -f 30 -q delivery -o ../高清母版/{unit}.mp4 && cd ../.. && ffmpeg -y -i animated/高清母版/{unit}.mp4 -c:v libx264 -preset medium -crf 23 -g 30 -pix_fmt yuv420p -c:a aac -b:a 128k -ar 48000 -movflags +faststart -sn units/{unit}/out/{unit}.mp4 && ffmpeg -y -ss 8.3 -i units/{unit}/out/{unit}.mp4 -frames:v 1 -q:v 3 units/{unit}/out/{unit}_poster.jpg",
+   "requires": ["compose"],
+   "outputs": ["units/{unit}/out/{unit}.mp4", "units/{unit}/out/{unit}_poster.jpg"],
+   "accept": "成片时长与 timeline.json 相差 < 0.05 秒"
+  },
+  {
+   "id": "qa", "stage": "S4", "name": "质检", "executor": "worker", "runs_on": "worker", "paid": false,
+   "command": "{py} tools/qa_frames.py units/{unit}/out/{unit}.mp4 && {py} tools/qa_asr.py {unit}",
+   "requires": ["render"],
+   "outputs": ["review/质检_{unit}.md"],
+   "checkpoint": true,
+   "accept": "按 docs/01_流程与确认点.md 第 5 节 12 项；自动质检全过 ≠ 没问题，最后一关是负责人完整看一遍、听一遍；第一课成片必须负责人确认后才能批量"
+  },
+  {
+   "id": "player", "stage": "S5", "name": "离线播放器", "executor": "script", "runs_on": "worker", "paid": false,
+   "command": "{py} tools/export_player.py && {py} -m pytest tests -q",
+   "requires": ["qa"],
+   "outputs": ["player/dist/index.html"],
+   "accept": "测试全部通过；每个互动点能弹题并继续播放"
+  },
+  {
+   "id": "translate", "stage": "S5", "name": "译文与读法表", "executor": "llm", "runs_on": "server", "paid": false,
+   "prompt": "prompts/04_译文与读法表.md",
+   "requires": ["qa"],
+   "outputs": ["player/i18n/content.json"],
+   "checkpoint": true, "accept": "口语化可朗读、长度不超过中文原句；日 / 韩对外前请母语者校对；新语种开做前先问负责人音色"
+  },
+  {
+   "id": "lang_voice", "stage": "S5", "name": "多语种逐句配音（对齐原句起点）", "executor": "script", "runs_on": "server", "paid": true, "provider": "tts",
+   "command": "{py} animated/l6_voice.py {lang} --dry",
+   "command_go": "{py} animated/l6_voice.py {lang}",
+   "requires": ["translate"],
+   "accept": "英 ≤ 1.25–1.3 倍、日韩 ≤ 1.3 倍；放不下就精简译文，不硬提速；日 / 韩请求带 explicit_language",
+   "per_course_script": true
+  },
+  {
+   "id": "lang_avatar", "stage": "S5", "name": "多语种重做口型", "executor": "script", "runs_on": "server", "paid": true, "provider": "avatar",
+   "command": "{py} animated/l6_avatar.py {lang}",
+   "command_go": "{py} animated/l6_avatar.py {lang} --go",
+   "env": {"NO_PROXY": "*", "HTTP_PROXY": "", "HTTPS_PROXY": "", "http_proxy": "", "https_proxy": ""},
+   "requires": ["lang_voice"],
+   "accept": "同一形象；口型所用音频与最终配音一致（比较波形相关度）", "cost": "约 250 蝉豆 / 语种",
+   "per_course_script": true
+  },
+  {
+   "id": "lang_build", "stage": "S5", "name": "多语种抠像、工程、混音、渲染", "executor": "worker", "runs_on": "worker", "paid": false,
+   "command": "{py} animated/l6_clips.py {lang} && {py} animated/build_l6_lang.py {lang} && {py} animated/build_audio_l6.py",
+   "env": {"L6_LANG": "{lang}"},
+   "requires": ["lang_avatar"],
+   "outputs": ["units/{unit}/out/{unit}.{lang}.mp4"],
+   "checkpoint": true,
+   "accept": "每个语种单独走 qa；画面文字无溢出；配音位置与中文基准偏移一致",
+   "per_course_script": true
+  },
+  {
+   "id": "subtitles", "stage": "S5", "name": "双语字幕与烧字幕版", "executor": "worker", "runs_on": "worker", "paid": false,
+   "command": "{py} subs/gensub.py zh en ja ko && {py} subs/burn_subtitles.py {lang} <高清母版.mp4> <双语.srt> <输出.mp4> --fonts assets/fonts",
+   "requires": ["lang_build"],
+   "accept": "默认双语、中文在上；只听段无字幕；主成片不烧字幕，烧字幕版另存"
+  },
+  {
+   "id": "archive", "stage": "S5", "name": "归档", "executor": "script", "runs_on": "worker", "paid": false,
+   "guide": "按 templates/归档清单模板.md 建 7 个子目录；不含 .env*、内部计划文档、中间缓存；用密钥值逐个搜一遍（只报文件名不打印值）",
+   "requires": ["subtitles", "player"],
+   "outputs": ["归档/"],
+   "checkpoint": true, "accept": "清单核对、无密钥、无职业状态描述"
+  }
+ ]
+}

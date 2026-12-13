@@ -1,0 +1,50 @@
+{
+ "C-1-q1": {
+  "id": "C-1-q1",
+  "kind": "choice",
+  "stem": {
+   "zh": "选 FOB",
+   "en": "Pick FOB"
+  },
+  "answer": "A",
+  "explain": {
+   "zh": "对",
+   "en": "Yes"
+  },
+  "options": [
+   {
+    "key": "A",
+    "text": "FOB"
+   },
+   {
+    "key": "B",
+    "text": "EXW"
+   }
+  ],
+  "unit": "C-1"
+ },
+ "C-1-q2": {
+  "id": "C-1-q2",
+  "kind": "choice",
+  "stem": {
+   "zh": "谁要报价？",
+   "en": "Who asks?"
+  },
+  "answer": "A",
+  "explain": {
+   "zh": "卡特",
+   "en": "Carter"
+  },
+  "options": [
+   {
+    "key": "A",
+    "text": "Carter"
+   },
+   {
+    "key": "B",
+    "text": "Lin"
+   }
+  ],
+  "unit": "C-1"
+ }
+}

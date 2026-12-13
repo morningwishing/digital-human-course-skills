@@ -1,0 +1,16 @@
+{
+  "name": "digital-human-course-skills",
+  "owner": {
+    "name": "若木书舟 (ruomushuzhou)"
+  },
+  "metadata": {
+    "description": "Agent-neutral workflow & multi-agent skill library for turning a 1-page handout into a 4-language (ZH/EN/JA/KO) AI digital human animated & interactive quiz video course."
+  },
+  "plugins": [
+    {
+      "name": "digital-human-course",
+      "source": "./",
+      "description": "End-to-end 5-stage 25-step gated workflow, 7-step plain-language Agent prompts, single-source script compiler, lip-sync & animation pipeline, offline interactive quiz player, and 12-gate QA verifier."
+    }
+  ]
+}

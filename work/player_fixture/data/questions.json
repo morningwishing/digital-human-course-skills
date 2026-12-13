@@ -1,0 +1,134 @@
+{
+ "T-1-q1": {
+  "id": "T-1-q1",
+  "kind": "choice",
+  "stem": {
+   "zh": "FOB 的风险何时转移？",
+   "en": "When does risk pass under FOB?"
+  },
+  "answer": "A",
+  "explain": {
+   "zh": "装船时转移。",
+   "en": "On board."
+  },
+  "options": [
+   {
+    "key": "A",
+    "text": "装船时 / On board"
+   },
+   {
+    "key": "B",
+    "text": "到港时 / On arrival"
+   },
+   {
+    "key": "C",
+    "text": "出厂时 / At the factory"
+   }
+  ],
+  "unit": "T-1"
+ },
+ "T-1-q2": {
+  "id": "T-1-q2",
+  "kind": "match",
+  "stem": {
+   "zh": "把术语和含义连起来。",
+   "en": "Match each term with its meaning."
+  },
+  "answer": {
+   "EXW": "工厂交货",
+   "FOB": "装船交货",
+   "CIF": "含运费和保险"
+  },
+  "explain": {
+   "zh": "全部连对。",
+   "en": "All matched."
+  },
+  "pairs": [
+   {
+    "left": "EXW",
+    "right": "工厂交货"
+   },
+   {
+    "left": "FOB",
+    "right": "装船交货"
+   },
+   {
+    "left": "CIF",
+    "right": "含运费和保险"
+   }
+  ],
+  "unit": "T-1"
+ },
+ "T-1-q3": {
+  "id": "T-1-q3",
+  "kind": "choice",
+  "stem": {
+   "zh": "小林报的价格是多少？",
+   "en": "What price does Lin quote?"
+  },
+  "answer": "A",
+  "explain": {
+   "zh": "每吨 680 美元。",
+   "en": "USD 680 per ton."
+  },
+  "options": [
+   {
+    "key": "A",
+    "text": "每吨 680 美元 / USD 680 per ton"
+   },
+   {
+    "key": "B",
+    "text": "每吨 720 美元 / USD 720 per ton"
+   }
+  ],
+  "unit": "T-1"
+ },
+ "T-1-q4": {
+  "id": "T-1-q4",
+  "kind": "choice",
+  "stem": {
+   "zh": "CIF 比 FOB 多付了什么？",
+   "en": "What does CIF add to FOB?"
+  },
+  "answer": "A",
+  "explain": {
+   "zh": "运费和保险。",
+   "en": "Freight and insurance."
+  },
+  "options": [
+   {
+    "key": "A",
+    "text": "运费和保险 / Freight & insurance"
+   },
+   {
+    "key": "B",
+    "text": "关税 / Import duty"
+   }
+  ],
+  "unit": "T-1"
+ },
+ "T-2-q1": {
+  "id": "T-2-q1",
+  "kind": "choice",
+  "stem": {
+   "zh": "T/T 是什么？",
+   "en": "What is T/T?"
+  },
+  "answer": "A",
+  "explain": {
+   "zh": "电汇。",
+   "en": "Wire transfer."
+  },
+  "options": [
+   {
+    "key": "A",
+    "text": "电汇 / Wire transfer"
+   },
+   {
+    "key": "B",
+    "text": "信用证 / L/C"
+   }
+  ],
+  "unit": "T-2"
+ }
+}
